@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>근무 일정 달력</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <nav class="nav">
+    <span class="nav-title">근무 일정 달력</span>
+    <a href="/" class="active">달력</a>
+    <a href="/settings.html">설정</a>
+  </nav>
+
+  <div class="container">
+    <!-- Project Tabs -->
+    <div class="tabs" id="projectTabs"></div>
+
+    <!-- Calendar Header -->
+    <div class="cal-header">
+      <div class="cal-nav">
+        <button id="prevMonth">&lt;</button>
+        <span class="cal-month" id="calMonth"></span>
+        <button id="nextMonth">&gt;</button>
+      </div>
+      <div class="cal-actions">
+        <button class="btn" id="btnSync">동기화</button>
+        <button class="btn" id="btnAnalyze">AI 분석</button>
+        <button class="btn btn-primary" id="btnAddSchedule">+ 일정 추가</button>
+      </div>
+    </div>
+
+    <!-- Calendar Grid -->
+    <div class="cal-grid" id="calGrid"></div>
+  </div>
+
+  <!-- Schedule Detail / Add Modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <h3 id="modalTitle">일정 추가</h3>
+      <form id="scheduleForm">
+        <input type="hidden" id="fId">
+        <label>근무자</label>
+        <input type="text" id="fWorker" required>
+        <label>날짜</label>
+        <input type="date" id="fDate" required>
+        <label>근무 유형</label>
+        <select id="fWorkType"></select>
+        <label>근무 구분</label>
+        <select id="fDuration">
+          <option value="full">종일</option>
+          <option value="am">오전 (반일)</option>
+          <option value="pm">오후 (반일)</option>
+        </select>
+        <label>시작 시간</label>
+        <input type="time" id="fStart">
+        <label>종료 시간</label>
+        <input type="time" id="fEnd">
+        <label>근무 장소</label>
+        <input type="text" id="fLocation">
+        <label>비고</label>
+        <textarea id="fNote" rows="2"></textarea>
+        <div class="modal-actions">
+          <button type="button" class="btn" id="btnCancel">취소</button>
+          <button type="button" class="btn btn-danger" id="btnDelete" style="display:none">삭제</button>
+          <button type="submit" class="btn btn-primary">저장</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

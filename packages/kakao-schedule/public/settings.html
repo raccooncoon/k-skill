@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>설정 - 근무 일정 달력</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <nav class="nav">
+    <span class="nav-title">근무 일정 달력</span>
+    <a href="/">달력</a>
+    <a href="/settings.html" class="active">설정</a>
+  </nav>
+
+  <div class="container">
+    <!-- Chat Rooms -->
+    <div class="settings-section">
+      <h3>채팅방 관리</h3>
+      <div id="chatRoomList"></div>
+      <div class="add-form">
+        <input type="text" id="newChatRoom" placeholder="채팅방 이름 (kakaocli 기준)">
+        <button class="btn btn-primary" id="addChatRoom">추가</button>
+      </div>
+    </div>
+
+    <!-- Projects -->
+    <div class="settings-section">
+      <h3>프로젝트 관리</h3>
+      <div id="projectList"></div>
+      <div class="add-form">
+        <select id="newProjectRoom" style="flex:0.5">
+          <option value="">채팅방 선택</option>
+        </select>
+        <input type="text" id="newProjectName" placeholder="프로젝트 이름">
+        <input type="text" id="newProjectKeywords" placeholder="키워드 (쉼표 구분)">
+        <button class="btn btn-primary" id="addProject">추가</button>
+      </div>
+    </div>
+
+    <!-- Work Types (per project) -->
+    <div class="settings-section">
+      <h3>근무 유형 관리</h3>
+      <div style="margin-bottom:0.75rem">
+        <select id="workTypeProject">
+          <option value="">프로젝트 선택</option>
+        </select>
+      </div>
+      <div id="workTypeList"></div>
+      <div class="add-form">
+        <input type="text" id="newWorkTypeName" placeholder="근무 유형 (예: 휴일근무)">
+        <input type="color" id="newWorkTypeColor" value="#3B82F6" style="flex:0;width:50px;padding:2px">
+        <button class="btn btn-primary" id="addWorkType">추가</button>
+      </div>
+    </div>
+
+    <!-- Work Locations (per project) -->
+    <div class="settings-section">
+      <h3>근무 장소 관리</h3>
+      <div style="margin-bottom:0.75rem">
+        <select id="locationProject">
+          <option value="">프로젝트 선택</option>
+        </select>
+      </div>
+      <div id="locationList"></div>
+      <div class="add-form">
+        <input type="text" id="newLocationName" placeholder="장소명 (예: 본사, 현장, 재택)">
+        <button class="btn btn-primary" id="addLocation">추가</button>
+      </div>
+    </div>
+
+    <!-- Sync Status -->
+    <div class="settings-section">
+      <h3>동기화 상태</h3>
+      <div id="syncStatus" class="loading">로딩 중...</div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="/settings.js"></script>
+</body>
+</html>

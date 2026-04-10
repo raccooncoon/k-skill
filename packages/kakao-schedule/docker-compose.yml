@@ -1,0 +1,15 @@
+services:
+  kakao-schedule:
+    build: .
+    ports:
+      - "4030:4030"
+    volumes:
+      - ./data:/app/data
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+      - OLLAMA_MODEL=llama3
+      - KAKAO_SCHEDULE_PORT=4030
+      - KAKAO_SCHEDULE_DB_PATH=/app/data/kakao-schedule.db
+    restart: unless-stopped
